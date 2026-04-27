@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GajiPlus+ Audit - Detektor Kebocoran Keuangan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            background-image: radial-gradient(circle at top right, #1e1b4b, #020617);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+        }
+        .leaking-pulse {
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 10px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #6366f1;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg my-6">
+        <!-- Brand Header -->
+        <div class="text-center mb-8">
+            <div class="relative inline-block mb-4">
+                <div class="absolute inset-0 bg-indigo-500 rounded-full blur-3xl opacity-20"></div>
+                <img src="https://i.ibb.co.com/DDtCHxRb/Montserrat.png" 
+                     alt="GajiPlus Profile" 
+                     class="w-24 h-24 rounded-full relative z-10 border-2 border-indigo-500/50 object-cover shadow-2xl">
+            </div>
+            <h1 class="text-3xl font-extrabold text-white tracking-tight">GajiPlus+ <span class="text-red-500">Audit</span></h1>
+            <p class="text-slate-400 text-sm mt-2 font-medium">Bongkar Alasan Kenapa Uangmu Selalu Habis</p>
+        </div>
+
+        <div class="glass-card p-6 md:p-10 shadow-2xl">
+            <!-- Gaji Input -->
+            <div class="mb-10">
+                <label class="block text-[10px] font-black text-indigo-300 uppercase tracking-[0.2em] mb-4">Gaji Bersih Bulanan (Rp)</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <span class="text-lg font-bold text-slate-500">Rp</span>
+                    </div>
+                    <input type="number" id="income" value="4000000" step="100000"
+                        class="w-full bg-slate-900/80 border border-slate-700 rounded-2xl px-14 py-4 text-2xl font-black text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                </div>
+            </div>
+
+            <!-- Quiz Sections -->
+            <div class="space-y-8">
+                <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] border-b border-slate-800 pb-2">Estimasi Pengeluaran Impulsif</h3>
+                
+                <!-- Jajan & Kuliner -->
+                <div>
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-slate-300">Jajan, Kopi, & Makan Diluar</span>
+                        <span class="text-indigo-400" id="val-1">Rp 0</span>
+                    </div>
+                    <input type="range" id="habit-1" min="0" max="2000000" step="50000" value="0">
+                    <p class="text-[10px] text-slate-500 mt-1 italic">Gofood, Grabfood, Starling, Cemilan Kantor</p>
+                </div>
+
+                <!-- Belanja Online -->
+                <div>
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-slate-300">Checkout Shopee / Tokped</span>
+                        <span class="text-indigo-400" id="val-2">Rp 0</span>
+                    </div>
+                    <input type="range" id="habit-2" min="0" max="3000000" step="100000" value="0">
+                    <p class="text-[10px] text-slate-500 mt-1 italic">Barang lucu, diskon kilat, fashion, skin care</p>
+                </div>
+
+                <!-- Hiburan & Top Up -->
+                <div>
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-slate-300">Top Up Game & Langganan</span>
+                        <span class="text-indigo-400" id="val-3">Rp 0</span>
+                    </div>
+                    <input type="range" id="habit-3" min="0" max="1500000" step="50000" value="0">
+                    <p class="text-[10px] text-slate-500 mt-1 italic">Skin game, Netflix, Spotify, Tiket Bioskop</p>
+                </div>
+
+                <!-- Lainnya -->
+                <div>
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-slate-300">Hobi & Lifestyle Lainnya</span>
+                        <span class="text-indigo-400" id="val-4">Rp 0</span>
+                    </div>
+                    <input type="range" id="habit-4" min="0" max="2000000" step="50000" value="0">
+                    <p class="text-[10px] text-slate-500 mt-1 italic">Rokok, Vape, nongkrong weekend</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Hasil -->
+            <div id="result-box" class="mt-12 p-6 rounded-[2.5rem] bg-slate-900/90 border border-slate-700/50 hidden shadow-inner">
+                <div class="text-center mb-6">
+                    <span class="text-[9px] font-black text-red-400 uppercase tracking-[0.4em]">Total Kebocoran Halus</span>
+                    <div id="total-leak" class="text-4xl font-black text-white mt-1 tracking-tighter">Rp 0</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white/5 p-4 rounded-3xl border border-white/5">
+                        <p class="text-[9px] text-slate-400 uppercase font-black tracking-widest mb-1">Skor Kesehatan</p>
+                        <p id="health-score" class="text-2xl font-black text-white">100%</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-3xl border border-white/5">
+                        <p class="text-[9px] text-slate-400 uppercase font-black tracking-widest mb-1">Status</p>
+                        <p id="health-status" class="text-xl font-black text-emerald-400">Sehat</p>
+                    </div>
+                </div>
+
+                <!-- Konversi Aset -->
+                <div class="space-y-4">
+                    <h4 class="text-[10px] font-black text-indigo-300 uppercase tracking-widest text-center mb-4">Jika Uang Ini Ditabung Selama Setahun:</h4>
+                    
+                    <div class="p-4 bg-indigo-500/5 rounded-2xl border border-indigo-500/20 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center text-xl">💰</div>
+                        <div>
+                            <p class="text-[9px] font-bold text-indigo-400 uppercase">Dana Darurat</p>
+                            <p id="asset-emergency" class="text-sm font-bold text-white italic">Setara ... bulan gaji</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-amber-500/5 rounded-2xl border border-amber-500/20 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center text-xl">✨</div>
+                        <div>
+                            <p class="text-[9px] font-bold text-amber-400 uppercase">Emas / Logam Mulia</p>
+                            <p id="asset-gold" class="text-sm font-bold text-white italic">Setara ... gram</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-slate-500/5 rounded-2xl border border-slate-500/20 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-slate-500/20 flex items-center justify-center text-xl">🚀</div>
+                        <div>
+                            <p class="text-[9px] font-bold text-slate-400 uppercase">Investasi & Aset</p>
+                            <p id="asset-item" class="text-sm font-bold text-white italic">Cukup untuk ...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-10 text-center opacity-50">
+                <p class="text-[8px] text-slate-500 font-bold tracking-[0.5em] uppercase">GajiPlus+ Financial Audit System</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const incomeInp = document.getElementById('income');
+        const habits = [
+            { el: document.getElementById('habit-1'), valEl: document.getElementById('val-1') },
+            { el: document.getElementById('habit-2'), valEl: document.getElementById('val-2') },
+            { el: document.getElementById('habit-3'), valEl: document.getElementById('val-3') },
+            { el: document.getElementById('habit-4'), valEl: document.getElementById('val-4') }
+        ];
+
+        const totalLeakDisp = document.getElementById('total-leak');
+        const healthScoreDisp = document.getElementById('health-score');
+        const healthStatusDisp = document.getElementById('health-status');
+        
+        const assetEmergency = document.getElementById('asset-emergency');
+        const assetGold = document.getElementById('asset-gold');
+        const assetItem = document.getElementById('asset-item');
+        const resultBox = document.getElementById('result-box');
+
+        const fmt = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 });
+
+        function update() {
+            const income = parseFloat(incomeInp.value) || 0;
+            let totalLeak = 0;
+
+            habits.forEach(h => {
+                const leakValue = parseFloat(h.el.value);
+                h.valEl.textContent = fmt.format(leakValue);
+                totalLeak += leakValue;
+            });
+
+            if (totalLeak > 0 && income > 0) {
+                resultBox.classList.remove('hidden');
+                totalLeakDisp.textContent = fmt.format(totalLeak);
+                
+                const score = Math.max(0, 100 - ((totalLeak / income) * 100));
+                healthScoreDisp.textContent = score.toFixed(1) + "%";
+                
+                // Status Logic
+                if (score > 85) {
+                    healthStatusDisp.textContent = "Sehat";
+                    healthStatusDisp.className = "text-xl font-black text-emerald-400";
+                } else if (score > 70) {
+                    healthStatusDisp.textContent = "Waspada";
+                    healthStatusDisp.className = "text-xl font-black text-yellow-400";
+                } else {
+                    healthStatusDisp.textContent = "Kritis!";
+                    healthStatusDisp.className = "text-xl font-black text-red-500 animate-pulse";
+                }
+
+                const yearly = totalLeak * 12;
+
+                // Emergency Fund Conversion
+                const monthsOfIncome = (yearly / income).toFixed(1);
+                assetEmergency.textContent = `Bisa buat Dana Darurat ${monthsOfIncome} Bulan Gaji!`;
+
+                // Gold Conversion (Est Rp 1.2jt/gram)
+                const grams = (yearly / 1200000).toFixed(1);
+                assetGold.textContent = `Bisa punya ${grams} gram Logam Mulia Murni!`;
+
+                // Logic Item Conversion
+                if (yearly < 5000000) {
+                    assetItem.textContent = "Cukup untuk Modal Bisnis Kecil-kecilan";
+                } else if (yearly < 15000000) {
+                    assetItem.textContent = "Cukup buat Beli Laptop Kerja / Kursus Skill";
+                } else if (yearly < 30000000) {
+                    assetItem.textContent = "Cukup buat iPhone 15 Pro Max Baru!";
+                } else {
+                    assetItem.textContent = "Cukup buat Modal Nikahan Sederhana!";
+                }
+            } else {
+                resultBox.classList.add('hidden');
+            }
+        }
+
+        incomeInp.addEventListener('input', update);
+        habits.forEach(h => h.el.addEventListener('input', update));
+    </script>
+</body>
+</html>
